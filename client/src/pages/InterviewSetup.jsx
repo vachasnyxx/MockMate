@@ -110,8 +110,8 @@ export default function InterviewSetup() {
                     className={cn(
                       "group relative rounded-2xl border p-4 text-left transition-all",
                       active
-                        ? "border-brand-400/60 bg-gradient-to-br from-brand-500/15 to-aqua-400/[0.06] shadow-lg shadow-brand-950/30 ring-1 ring-brand-400/30"
-                        : "border-white/[0.07] bg-white/[0.02] hover:border-white/15 hover:bg-white/[0.05]"
+                        ? "border-ink bg-gradient-to-br from-ink/[0.07] to-ink/[0.015] ring-1 ring-ink/30"
+                        : "border-ink/12 bg-[#fbfaf6]/60 hover:border-ink/30 hover:bg-[#fbfaf6]"
                     )}
                   >
                     <div className="flex items-start justify-between gap-2">
@@ -130,7 +130,7 @@ export default function InterviewSetup() {
                           <Lock size={10} /> Resume needed
                         </Badge>
                       )}
-                      {active && <span className="h-2.5 w-2.5 rounded-full bg-aqua-400 shadow-[0_0_10px_rgba(34,211,238,0.8)]" />}
+                      {active && <span className="h-2.5 w-2.5 rounded-full bg-ink" />}
                     </div>
                     <p className="mt-3 text-sm font-semibold text-white">{info.label}</p>
                     <p className="mt-1 text-xs leading-relaxed text-slate-400">{info.desc}</p>

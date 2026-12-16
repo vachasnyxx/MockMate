@@ -36,10 +36,10 @@ const QUICK_ACTIONS = [
 ];
 
 const TONE_BG = {
-  violet: "from-brand-500/25 to-brand-500/5 text-brand-300 ring-brand-400/20",
-  cyan: "from-aqua-400/25 to-aqua-400/5 text-aqua-300 ring-aqua-400/20",
-  amber: "from-amber-400/25 to-amber-400/5 text-amber-300 ring-amber-400/20",
-  green: "from-emerald-400/25 to-emerald-400/5 text-emerald-300 ring-emerald-400/20",
+  violet: "from-ink/[0.08] to-ink/[0.015] text-ink ring-ink/15",
+  cyan: "from-aqua-400/[0.14] to-aqua-400/[0.03] text-ink/75 ring-ink/12",
+  amber: "from-amber-400/[0.16] to-amber-400/[0.03] text-amber-300 ring-amber-400/25",
+  green: "from-emerald-400/[0.16] to-emerald-400/[0.03] text-emerald-300 ring-emerald-400/25",
 };
 
 export default function Dashboard() {
@@ -86,8 +86,8 @@ export default function Dashboard() {
   return (
     <div className="animate-fade-up">
       <PageHeader
-        title={`${greeting()}, ${user?.name?.split(" ")[0] || "there"} 👋`}
-        subtitle="Let's get you interview-ready. Here's where you stand today."
+        title={`${greeting()}, ${user?.name?.split(" ")[0] || "there"}.`}
+        subtitle="Here's where you stand today. Pick up an interview, check today's challenge or work on your resume."
         actions={
           <Button variant="outline" size="sm" onClick={() => load(true)} loading={reloading}>
             {!reloading && <RefreshCw size={14} />} Refresh

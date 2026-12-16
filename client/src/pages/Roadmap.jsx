@@ -154,15 +154,17 @@ export default function Roadmap() {
       />
 
       {content.motivation && (
-        <Card className="relative mb-5 overflow-hidden border-brand-400/20 bg-gradient-to-br from-brand-600/20 via-ink-900/60 to-aqua-500/10 p-5 sm:p-6">
-          <Quote size={44} className="absolute -right-1 -top-1 text-white/[0.05]" />
+        <Card className="relative mb-5 overflow-hidden border-ink bg-ink p-5 text-paper sm:p-6">
+          <Quote size={64} className="absolute -right-2 -top-2 text-paper/[0.07]" />
           <div className="relative flex items-start gap-3.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500/20 text-brand-200 ring-1 ring-brand-400/25">
-              <Flame size={19} />
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-paper/10 text-paper ring-1 ring-paper/15">
+              <Flame size={18} strokeWidth={1.75} />
             </span>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-300">Coach's note</p>
-              <p className="mt-1 max-w-3xl text-sm font-medium leading-relaxed text-slate-100">{content.motivation}</p>
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-paper/50">Coach's note</p>
+              <p className="mt-2 max-w-3xl font-display text-[19px] font-normal leading-relaxed tracking-[-0.01em] text-paper/95 sm:text-[21px]">
+                {content.motivation}
+              </p>
             </div>
           </div>
         </Card>

@@ -453,7 +453,7 @@ export default function InterviewRoom() {
       {/* Composer / actions */}
       <div className="sticky bottom-0 z-20 -mx-1 mt-6 px-1 pb-1">
         {pending ? (
-          <Card className="border-white/10 bg-ink-900/90 p-4 shadow-2xl shadow-black/40 backdrop-blur-xl">
+          <Card className="border-ink/15 bg-[#f8f6f0]/95 p-4 shadow-[0_18px_40px_-22px_rgba(22,22,20,0.35)] backdrop-blur-md">
             {stress && remaining != null && (
               <div className="mb-3">
                 <div className="mb-1.5 flex items-center justify-between text-xs">
@@ -508,7 +508,7 @@ export default function InterviewRoom() {
             </div>
           </Card>
         ) : loadingNext ? null : hasNext === true ? (
-          <Card className="flex flex-wrap items-center justify-between gap-3 border-white/10 bg-ink-900/90 p-4 backdrop-blur-xl">
+          <Card className="flex flex-wrap items-center justify-between gap-3 border-ink/15 bg-[#f8f6f0]/95 p-4 shadow-[0_18px_40px_-22px_rgba(22,22,20,0.35)] backdrop-blur-md">
             <p className="text-sm text-slate-300">
               {stress ? "Next question coming up…" : "Nice work. Ready for the next question?"}
             </p>
@@ -521,7 +521,7 @@ export default function InterviewRoom() {
             )}
           </Card>
         ) : hasNext === false ? (
-          <Card className="flex flex-wrap items-center justify-between gap-3 border-emerald-400/20 bg-emerald-400/[0.06] p-4 backdrop-blur-xl">
+          <Card className="flex flex-wrap items-center justify-between gap-3 border-emerald-400/30 bg-[#edf2ec] p-4 shadow-[0_18px_40px_-22px_rgba(22,22,20,0.35)] backdrop-blur-md">
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-300">
                 <CheckCircle2 size={19} />

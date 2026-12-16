@@ -6,19 +6,18 @@ export function cn(...parts) {
 }
 
 const VARIANTS = {
-  primary:
-    "bg-gradient-to-r from-brand-500 to-aqua-400 text-ink-950 shadow-lg shadow-brand-500/20 hover:brightness-110",
-  outline: "border border-white/15 bg-white/[0.03] text-slate-100 hover:border-white/25 hover:bg-white/[0.08]",
-  ghost: "text-slate-300 hover:bg-white/[0.06] hover:text-white",
-  soft: "border border-brand-400/20 bg-brand-500/15 text-brand-200 hover:bg-brand-500/25",
-  danger: "border border-rose-500/30 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20",
-  green: "border border-emerald-400/20 bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25",
+  primary: "bg-ink text-paper hover:bg-[#2b2b26] active:translate-y-px",
+  outline: "border border-ink/25 bg-transparent text-ink hover:border-ink hover:bg-ink/[0.05] active:translate-y-px",
+  ghost: "text-ink/65 hover:bg-ink/[0.06] hover:text-ink",
+  soft: "border border-ink/15 bg-ink/[0.06] text-ink hover:bg-ink/[0.1]",
+  danger: "border border-rose-500/30 bg-rose-500/[0.08] text-rose-300 hover:bg-rose-500/[0.14]",
+  green: "border border-emerald-400/30 bg-emerald-400/[0.08] text-emerald-300 hover:bg-emerald-400/[0.14]",
 };
 
 const SIZES = {
-  sm: "px-3 py-1.5 text-xs",
-  md: "px-4 py-2.5 text-sm",
-  lg: "px-6 py-3.5 text-base",
+  sm: "px-3 py-1.5 text-[10.5px]",
+  md: "px-4 py-2.5 text-[11px]",
+  lg: "px-6 py-3.5 text-[12px]",
 };
 
 export function Button({ variant = "primary", size = "md", loading = false, className, children, disabled, ...props }) {
@@ -27,32 +26,32 @@ export function Button({ variant = "primary", size = "md", loading = false, clas
       {...props}
       disabled={disabled || loading}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/60 disabled:cursor-not-allowed disabled:opacity-50",
+        "inline-flex items-center justify-center gap-2 rounded-lg font-mono font-medium uppercase tracking-[0.1em] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-45",
         VARIANTS[variant] || VARIANTS.primary,
         SIZES[size] || SIZES.md,
         className
       )}
     >
-      {loading && <Loader2 size={16} className="animate-spin" />}
+      {loading && <Loader2 size={15} className="animate-spin" />}
       {children}
     </button>
   );
 }
 
 const TONES = {
-  violet: "border-brand-400/25 bg-brand-500/15 text-brand-200",
-  cyan: "border-aqua-400/25 bg-aqua-400/10 text-aqua-300",
-  green: "border-emerald-400/25 bg-emerald-400/10 text-emerald-300",
-  amber: "border-amber-400/25 bg-amber-400/10 text-amber-300",
-  rose: "border-rose-400/25 bg-rose-400/10 text-rose-300",
-  slate: "border-white/10 bg-white/[0.05] text-slate-300",
+  violet: "border-ink/25 bg-ink/[0.05] text-ink/85",
+  cyan: "border-ink/20 bg-transparent text-ink/75",
+  green: "border-emerald-400/30 bg-emerald-400/[0.08] text-emerald-300",
+  amber: "border-amber-400/30 bg-amber-400/[0.08] text-amber-300",
+  rose: "border-rose-400/30 bg-rose-400/[0.08] text-rose-300",
+  slate: "border-ink/15 bg-transparent text-ink/60",
 };
 
 export function Badge({ tone = "slate", className, children }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium leading-none",
+        "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-[9.5px] font-medium uppercase leading-none tracking-[0.08em]",
         TONES[tone] || TONES.slate,
         className
       )}
@@ -79,14 +78,14 @@ export function scoreTone(v) {
 }
 
 export function scoreColor(v) {
-  if (v == null) return "#64748b";
-  if (v >= 80) return "#34d399";
-  if (v >= 60) return "#22d3ee";
-  if (v >= 40) return "#fbbf24";
-  return "#fb7185";
+  if (v == null) return "#a8a498";
+  if (v >= 80) return "#2c6a4e";
+  if (v >= 60) return "#3a3933";
+  if (v >= 40) return "#8f6214";
+  return "#a43a2b";
 }
 
-export function ScoreRing({ value, size = 128, stroke = 10, label, suffix = "" }) {
+export function ScoreRing({ value, size = 128, stroke = 9, label, suffix = "" }) {
   const id = useId().replace(/:/g, "");
   const has = value != null && !Number.isNaN(Number(value));
   const v = has ? Math.max(0, Math.min(100, Number(value))) : 0;
@@ -96,20 +95,14 @@ export function ScoreRing({ value, size = 128, stroke = 10, label, suffix = "" }
   return (
     <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <defs>
-          <linearGradient id={id} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#a78bfa" />
-            <stop offset="100%" stopColor={color} />
-          </linearGradient>
-        </defs>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(22,22,20,0.10)" strokeWidth={stroke} />
         {has && (
           <circle
             cx={size / 2}
             cy={size / 2}
             r={r}
             fill="none"
-            stroke={`url(#${id})`}
+            stroke={color}
             strokeWidth={stroke}
             strokeLinecap="round"
             strokeDasharray={c}
@@ -119,15 +112,22 @@ export function ScoreRing({ value, size = 128, stroke = 10, label, suffix = "" }
         )}
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display font-extrabold leading-none text-white" style={{ fontSize: size * 0.27 }}>
+        <span
+          className="font-display font-semibold leading-none tracking-[-0.05em] text-ink"
+          style={{ fontSize: size * 0.29 }}
+        >
           {has ? `${Math.round(v)}${suffix}` : "—"}
         </span>
         {label && (
-          <span className="mt-1.5 px-2 text-center text-[9px] font-semibold uppercase tracking-widest text-slate-400">
+          <span
+            className="mt-1.5 px-2 text-center font-mono text-[8.5px] font-medium uppercase tracking-[0.12em] text-ink/50"
+            style={{ maxWidth: size * 0.72 }}
+          >
             {label}
           </span>
         )}
       </div>
+      <span className="sr-only">{label ? `${label}: ` : ""}{has ? Math.round(v) : "not available"}</span>
     </div>
   );
 }
@@ -135,16 +135,16 @@ export function ScoreRing({ value, size = 128, stroke = 10, label, suffix = "" }
 export function Bar({ value = 0, tone = "violet", className }) {
   const v = Math.max(0, Math.min(100, Number(value) || 0));
   const tones = {
-    violet: "from-brand-500 to-aqua-400",
-    green: "from-emerald-500 to-teal-300",
-    amber: "from-amber-500 to-yellow-300",
-    rose: "from-rose-500 to-orange-400",
-    cyan: "from-aqua-500 to-sky-300",
+    violet: "bg-ink",
+    green: "bg-emerald-400",
+    amber: "bg-amber-400",
+    rose: "bg-rose-400",
+    cyan: "bg-aqua-300",
   };
   return (
-    <div className={cn("h-2 w-full overflow-hidden rounded-full bg-white/[0.07]", className)}>
+    <div className={cn("h-1.5 w-full overflow-hidden rounded-full bg-ink/10", className)}>
       <div
-        className={cn("h-full rounded-full bg-gradient-to-r transition-all duration-700", tones[tone] || tones.violet)}
+        className={cn("h-full rounded-full transition-all duration-700", tones[tone] || tones.violet)}
         style={{ width: `${v}%` }}
       />
     </div>
@@ -153,19 +153,21 @@ export function Bar({ value = 0, tone = "violet", className }) {
 
 export function Spinner({ label = "Loading…", className }) {
   return (
-    <div className={cn("flex flex-col items-center justify-center gap-3 py-20 text-slate-400", className)}>
-      <Loader2 size={26} className="animate-spin text-brand-400" />
-      <span className="text-sm">{label}</span>
+    <div className={cn("flex flex-col items-center justify-center gap-3 py-20 text-ink/55", className)}>
+      <Loader2 size={24} className="animate-spin text-ink" />
+      <span className="font-mono text-[10.5px] uppercase tracking-[0.14em]">{label}</span>
     </div>
   );
 }
 
 export function PageHeader({ title, subtitle, actions }) {
   return (
-    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">{title}</h1>
-        {subtitle && <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-400">{subtitle}</p>}
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-4 border-b border-ink/12 pb-6">
+      <div className="min-w-0">
+        <h1 className="font-display text-[28px] font-medium leading-[1.05] tracking-[-0.04em] text-ink sm:text-[34px]">
+          {title}
+        </h1>
+        {subtitle && <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/55">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -176,12 +178,12 @@ export function EmptyState({ icon: Icon, title, text, action, className }) {
   return (
     <div className={cn("card flex flex-col items-center justify-center px-6 py-12 text-center", className)}>
       {Icon && (
-        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/15 text-brand-300">
-          <Icon size={26} />
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg border border-ink/15 bg-ink/[0.04] text-ink/75">
+          <Icon size={22} strokeWidth={1.75} />
         </div>
       )}
-      <h3 className="font-display text-lg font-semibold text-white">{title}</h3>
-      {text && <p className="mt-1.5 max-w-md text-sm leading-relaxed text-slate-400">{text}</p>}
+      <h3 className="font-display text-lg font-medium tracking-[-0.02em] text-ink">{title}</h3>
+      {text && <p className="mt-1.5 max-w-md text-sm leading-relaxed text-ink/55">{text}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
   );
@@ -198,18 +200,18 @@ export function Switch({ checked, onChange, label }) {
       <span
         className={cn(
           "relative h-6 w-11 shrink-0 rounded-full border transition-colors",
-          checked ? "border-brand-400/50 bg-brand-500/80" : "border-white/15 bg-white/[0.06]"
+          checked ? "border-ink bg-ink" : "border-ink/20 bg-ink/[0.06]"
         )}
       >
         <span
           className={cn(
-            "absolute top-0.5 h-4.5 w-4.5 rounded-full bg-white shadow transition-all",
-            checked ? "left-[22px]" : "left-0.5"
+            "absolute top-0.5 rounded-full transition-all duration-200",
+            checked ? "left-[22px] bg-paper" : "left-0.5 bg-[#fdfcf9] shadow-sm"
           )}
-          style={{ width: 18, height: 18 }}
+          style={{ width: 18, height: 18, boxShadow: checked ? "none" : "0 1px 2px rgba(22,22,20,0.25)" }}
         />
       </span>
-      {label && <span className="text-sm text-slate-200">{label}</span>}
+      {label && <span className="text-sm text-ink/80">{label}</span>}
     </button>
   );
 }

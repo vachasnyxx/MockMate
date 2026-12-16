@@ -10,17 +10,17 @@ const NAV = [
   {
     group: "Practice",
     items: [
-      { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-      { to: "/resume", label: "Resume Analyzer", icon: FileText },
-      { to: "/interview", label: "Mock Interview", icon: Mic },
-      { to: "/questions", label: "Question Bank", icon: Library },
+      { no: "01", to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+      { no: "02", to: "/resume", label: "Resume Analyzer", icon: FileText },
+      { no: "03", to: "/interview", label: "Mock Interview", icon: Mic },
+      { no: "04", to: "/questions", label: "Question Bank", icon: Library },
     ],
   },
   {
     group: "Grow",
     items: [
-      { to: "/progress", label: "Progress", icon: BarChart3 },
-      { to: "/roadmap", label: "Roadmap", icon: Map },
+      { no: "05", to: "/progress", label: "Progress", icon: BarChart3 },
+      { no: "06", to: "/roadmap", label: "Roadmap", icon: Map },
     ],
   },
 ];
@@ -29,16 +29,19 @@ function SidebarContent({ onNavigate }) {
   const { user, logout } = useAuth();
   return (
     <div className="flex h-full flex-col">
-      <div className="px-5 pb-4 pt-6">
-        <Link to="/dashboard" onClick={onNavigate}>
+      <div className="border-b border-ink/10 px-6 pb-5 pt-6">
+        <Link to="/dashboard" onClick={onNavigate} className="inline-block">
           <Logo />
         </Link>
+        <p className="mt-2.5 font-mono text-[9px] uppercase tracking-[0.16em] text-ink/45">AI Interview Coach</p>
       </div>
-      <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-2">
-        {NAV.map((section) => (
+
+      <nav className="flex-1 space-y-7 overflow-y-auto px-4 py-6">
+        {NAV.map((section, gi) => (
           <div key={section.group}>
-            <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
-              {section.group}
+            <p className="mb-2.5 flex items-center justify-between px-2.5 font-mono text-[9.5px] font-medium uppercase tracking-[0.16em] text-ink/40">
+              <span>{section.group}</span>
+              <span>0{gi + 1}</span>
             </p>
             <div className="space-y-1">
               {section.items.map((item) => (
@@ -48,21 +51,32 @@ function SidebarContent({ onNavigate }) {
                   onClick={onNavigate}
                   className={({ isActive }) =>
                     cn(
-                      "group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all",
+                      "group flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm transition-all duration-200",
                       isActive
-                        ? "bg-gradient-to-r from-brand-500/20 to-aqua-400/10 text-white shadow-inner ring-1 ring-brand-400/20"
-                        : "text-slate-400 hover:bg-white/[0.05] hover:text-slate-100"
+                        ? "bg-ink text-paper shadow-[0_12px_24px_-16px_rgba(22,22,20,0.8)]"
+                        : "text-ink/65 hover:bg-ink/[0.055] hover:text-ink"
                     )
                   }
                 >
                   {({ isActive }) => (
                     <>
+                      <span
+                        className={cn(
+                          "w-5 shrink-0 font-mono text-[9.5px] tracking-[0.06em]",
+                          isActive ? "text-paper/55" : "text-ink/35"
+                        )}
+                      >
+                        {item.no}
+                      </span>
                       <item.icon
-                        size={18}
-                        className={isActive ? "text-brand-300" : "text-slate-500 group-hover:text-slate-300"}
+                        size={16}
+                        strokeWidth={1.8}
+                        className={cn(
+                          "shrink-0 transition",
+                          isActive ? "text-paper" : "text-ink/50 group-hover:text-ink"
+                        )}
                       />
-                      {item.label}
-                      {isActive && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-aqua-400" />}
+                      <span className="truncate font-medium">{item.label}</span>
                     </>
                   )}
                 </NavLink>
@@ -71,21 +85,25 @@ function SidebarContent({ onNavigate }) {
           </div>
         ))}
       </nav>
-      <div className="m-3 flex items-center gap-3 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-aqua-400 text-xs font-bold text-ink-950">
-          {initials(user?.name)}
+
+      <div className="border-t border-ink/10 p-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink font-mono text-[10.5px] font-medium text-paper">
+            {initials(user?.name)}
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-medium text-ink">{user?.name}</p>
+            <p className="truncate font-mono text-[9.5px] text-ink/45">{user?.email}</p>
+          </div>
+          <button
+            onClick={logout}
+            title="Sign out"
+            aria-label="Sign out"
+            className="rounded-lg p-2 text-ink/45 transition hover:bg-ink/[0.06] hover:text-ink"
+          >
+            <LogOut size={15} />
+          </button>
         </div>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-white">{user?.name}</p>
-          <p className="truncate text-xs text-slate-500">{user?.email}</p>
-        </div>
-        <button
-          onClick={logout}
-          title="Sign out"
-          className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-500/10 hover:text-rose-300"
-        >
-          <LogOut size={16} />
-        </button>
       </div>
     </div>
   );
@@ -100,49 +118,46 @@ export default function Layout() {
   }, [location.pathname]);
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen bg-paper">
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="bg-grid absolute inset-0 opacity-60" />
-        <div className="glow -left-32 -top-32 h-96 w-96 bg-brand-600/20" />
-        <div className="glow right-0 top-1/3 h-96 w-96 bg-aqua-500/10" />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink-950 via-ink-950/60 to-ink-950" />
+        <div className="bg-grid absolute inset-0 opacity-45 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_62%)]" />
       </div>
 
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-white/[0.06] bg-ink-950/80 backdrop-blur-xl lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[264px] border-r border-ink/12 bg-[#eae7de] lg:block">
         <SidebarContent />
       </aside>
 
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-white/[0.06] bg-ink-950/80 px-4 py-3 backdrop-blur-xl lg:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-ink/10 bg-paper/92 px-4 py-3 backdrop-blur-md lg:hidden">
         <Link to="/dashboard">
           <Logo size="sm" />
         </Link>
         <button
           onClick={() => setOpen(true)}
-          className="rounded-xl border border-white/10 bg-white/[0.04] p-2 text-slate-200"
+          className="rounded-lg border border-ink/15 bg-[#f8f6f0] p-2 text-ink"
           aria-label="Open menu"
         >
-          <Menu size={20} />
+          <Menu size={18} />
         </button>
       </header>
 
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <div className="absolute inset-y-0 left-0 w-72 max-w-[85vw] border-r border-white/10 bg-ink-950 shadow-2xl">
+          <div className="absolute inset-0 bg-ink/50 backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <div className="absolute inset-y-0 left-0 w-72 max-w-[86vw] border-r border-ink/15 bg-[#eae7de] shadow-2xl">
             <button
               onClick={() => setOpen(false)}
-              className="absolute right-3 top-5 rounded-lg p-2 text-slate-400 hover:bg-white/[0.06]"
+              className="absolute right-3 top-6 rounded-lg p-2 text-ink/55 hover:bg-ink/[0.06] hover:text-ink"
               aria-label="Close menu"
             >
-              <X size={18} />
+              <X size={17} />
             </button>
             <SidebarContent onNavigate={() => setOpen(false)} />
           </div>
         </div>
       )}
 
-      <main className="lg:pl-64">
-        <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <main className="lg:pl-[264px]">
+        <div className="mx-auto w-full max-w-[1180px] px-4 py-7 sm:px-7 lg:px-10 lg:py-10">
           <Outlet />
         </div>
       </main>

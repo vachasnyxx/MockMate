@@ -14,11 +14,12 @@ createRoot(document.getElementById("root")).render(
         toastOptions={{
           duration: 4000,
           style: {
-            background: "#101728",
-            color: "#e2e8f0",
-            border: "1px solid rgba(255,255,255,0.1)",
-            borderRadius: "12px",
-            fontSize: "14px",
+            background: "#161614",
+            color: "#f1efe8",
+            border: "1px solid rgba(241,239,232,0.14)",
+            borderRadius: "8px",
+            fontSize: "13px",
+            boxShadow: "0 18px 40px -18px rgba(22,22,20,0.55)",
           },
         }}
       />
