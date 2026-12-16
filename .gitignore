@@ -1,0 +1,20 @@
+# Python
+server/.venv/
+__pycache__/
+*.pyc
+server/.env
+server/*.db
+server/*.db-journal
+server/*.db-wal
+server/*.db-shm
+
+# Node
+client/node_modules/
+client/dist/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
