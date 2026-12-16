@@ -1,104 +1,124 @@
-# MockMate — AI Interview Coach
+# MockMate
 
-MockMate is a full-stack AI mock-interview coaching web app built for college students in placement season. Upload your resume, take realistic AI interviews (text or voice), get every answer scored in real time, review a detailed report with improved model answers, and follow a personalised roadmap — all tied together by one **Interview Readiness Score**.
+MockMate is a mock interview practice app for students preparing for campus placements. You upload a resume, practise interviews generated from it (by typing or speaking), get every answer scored with feedback, and follow a short personalised improvement plan.
 
-Built as a college PBL project with **React + Vite + Tailwind CSS** (frontend) and **FastAPI + SQLite + Google Gemini** (backend).
+I built this as a college PBL project. The frontend is React + Vite + Tailwind CSS and the backend is FastAPI + SQLite + the Google Gemini API.
 
----
+## Screenshots
 
-## ✨ Features (15)
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/landing.png" alt="Landing page" /></td>
+    <td width="50%"><img src="docs/screenshots/dashboard.png" alt="Dashboard" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/resume-analyzer.png" alt="Resume Analyzer" /></td>
+    <td><img src="docs/screenshots/interview-setup.png" alt="New mock interview" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/interview-room.png" alt="Interview room" /></td>
+    <td><img src="docs/screenshots/report.png" alt="Interview report" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/progress.png" alt="Progress and comparison" /></td>
+    <td><img src="docs/screenshots/roadmap.png" alt="Personalised roadmap" /></td>
+  </tr>
+</table>
 
-| # | Feature | Where |
-|---|---------|-------|
-| 1 | **Resume Analyzer** — quality score, ATS check, missing skills, weak sections | `/resume` |
-| 2 | **Resume-based AI interview** — questions generated from your real skills, projects, experience | `/interview` |
-| 3 | **Live voice mock interview** — interviewer reads questions aloud; answer by mic or typing | `/interview/:id` |
-| 4 | **AI performance evaluation** — relevance, technical accuracy, clarity, confidence + feedback after every answer | Interview room |
-| 5 | **Dynamic follow-up questions** — the next question adapts to your previous answer | Interview room |
-| 6 | **Answer Improvement Simulator** — side-by-side original vs. improved model answer with what changed | Report |
-| 7 | **Skill claim verification** — checks whether your resume skills are backed by interview evidence | Report |
-| 8 | **Project deep-dive interview** — architecture, trade-offs, challenges of your resume project | `/interview` (Project mode) |
-| 9 | **Stress mode** — rapid-fire, auto-escalating difficulty, strict countdowns (45s → 32s → 22s), auto-submit | `/interview` (Stress mode) |
-| 10 | **Interview Readiness Score** — 60% recent interview average + 40% resume quality | Dashboard / Progress |
-| 11 | **Job Description Matcher** — matched/missing keywords, role fit, what to learn next | `/resume?tab=jd` |
-| 12 | **Progress comparison** — score trend chart, last-vs-previous topic deltas, repeated mistakes | `/progress` |
-| 13 | **Personalised improvement roadmap** — focus areas, 5-day task plan with checkboxes, practice questions | `/roadmap` |
-| 14 | **Question Bank** — 57 curated HR, technical, coding/SQL, project and company-specific questions with answer frameworks | `/questions` |
-| 15 | **Daily AI Challenge** — 5 personalised questions every day, playable as a mini interview | Dashboard |
+The screenshots use a sample account with a few completed practice interviews.
 
-**Interview modes:** HR · Technical · Managerial · Project Deep-Dive · Stress (6 Qs, timed) · Daily Challenge (5 Qs).
+## Features
 
----
+1. **Resume Analyzer** (`/resume`): upload a PDF or DOCX resume (up to 5 MB) and get a quality score, ATS score, extracted skills, recommended roles and section-wise feedback.
+2. **Job Description Matcher** (`/resume?tab=jd`): paste a job description to get a match score, matched and missing keywords, a suitability summary and topics to learn next.
+3. **Question Bank** (`/questions`): 57 curated HR, technical, coding/SQL, project and company-specific questions with answer frameworks. Search and filter by category, difficulty or company.
+4. **Resume-based interview** (`/interview`, source: Resume): questions are generated from the skills, projects and experience found in your resume.
+5. **Live voice mock interview** (`/interview/:id`): the interviewer can read questions aloud using speech synthesis, and you can answer with the microphone using speech recognition. Typing is always available as a fallback.
+6. **Dynamic follow-up questions**: the next question is chosen from your previous answer and score. Weak or shallow answers get probed further on the same topic instead of moving on.
+7. **Project deep-dive interview** (`/interview`, Project mode): focuses on the projects listed on your resume, covering architecture, decisions, trade-offs and challenges.
+8. **Stress mode** (`/interview`, Stress mode): 6 rapid-fire questions with shrinking countdowns (45s, 32s, 22s) and auto-submit when the timer ends. Difficulty escalates as you go.
+9. **Daily AI Challenge** (Dashboard): 5 personalised questions generated once per day, playable as a mini interview.
+10. **AI performance evaluation**: every answer is scored on relevance, technical accuracy, clarity and confidence, with short written feedback.
+11. **Answer Improvement Simulator** (Report): "Improve my answer" turns one of your own answers into a stronger model answer and explains what changed, with quick tips.
+12. **Skill claim verification** (Report): checks whether the skills listed on your resume were actually backed up by your interview answers.
+13. **Interview Readiness Score** (Dashboard / Progress): one number combining your recent interview scores and resume quality, shown with a level such as Needs Practice, Getting There, Strong or Interview Ready.
+14. **Progress comparison** (`/progress`): score trend chart, last attempt vs previous attempt per topic, recurring weak topics and repeated mistakes.
+15. **Personalised improvement roadmap** (`/roadmap`): focus areas, a 5-day task plan with tickable tasks and practice questions, generated from your latest interview data and regenerated on demand.
 
-## 🧱 Tech Stack
+**Interview modes:** HR, Technical, Managerial, Project, Stress (6 questions, timed) and Daily Challenge (5 questions). Difficulty can be Easy, Medium or Hard. Sources are General, Resume, or a specific topic that you pick or type.
+
+## Tech stack
 
 **Frontend (`client/`)**
-- React 18 + Vite 6
-- Tailwind CSS v4 (`@tailwindcss/vite`)
-- React Router v6, Axios
-- Chart.js + react-chartjs-2 (score trend)
-- lucide-react (icons), react-hot-toast (notifications)
-- Browser **Web Speech API** — SpeechRecognition for voice answers, SpeechSynthesis for reading questions aloud
+
+- React 18 and Vite 6
+- Tailwind CSS v4 with the `@tailwindcss/vite` plugin
+- React Router v6 for routing and protected/guest routes
+- Axios with an interceptor that attaches the JWT
+- Chart.js and react-chartjs-2 for the score trend chart
+- lucide-react for icons, react-hot-toast for notifications
+- Browser Web Speech API (`SpeechRecognition` for voice answers, `speechSynthesis` for reading questions aloud)
+- Inter Tight and IBM Plex Mono via Google Fonts
 
 **Backend (`server/`)**
-- FastAPI + Uvicorn
-- SQLAlchemy + SQLite (`server/mockmate.db`, created automatically)
-- JWT auth (PyJWT) + PBKDF2 password hashing (stdlib hashlib)
-- Google Gemini REST API (`httpx`) — default model `gemini-3.1-flash-lite` with automatic fallbacks
-- PyMuPDF (PDF) + python-docx (DOCX) resume parsing
-- Heuristic confidence signals (words, WPM, filler words, hedging) blended with LLM judgement — no heavy ML dependencies
 
----
+- Python 3.11+ (tested on 3.14), FastAPI and Uvicorn
+- SQLAlchemy 2 with SQLite (`server/mockmate.db`, created automatically)
+- JWT authentication with PyJWT (HS256, 7-day expiry) and PBKDF2-HMAC-SHA256 password hashing through `hashlib`
+- `httpx` for direct calls to the Gemini REST API, with retries and model fallbacks
+- PyMuPDF for PDF text extraction and python-docx for DOCX
+- python-multipart for uploads and python-dotenv for loading `.env`
+- Google Gemini API, default model `gemini-3.1-flash-lite`
 
-## 📁 Project Structure
+**Database tables:** `users`, `resumes`, `jd_matches`, `interviews`, `turns`, `roadmaps`, `daily_challenges`.
+
+## Project structure
 
 ```
 mockmate/
-├── README.md
-├── .gitignore
-├── start-backend.bat        # one-click backend (Windows)
-├── start-frontend.bat       # one-click frontend (Windows)
+├── docs/screenshots/            # README screenshots
+├── start-backend.bat            # one-click backend for Windows
+├── start-frontend.bat           # one-click frontend for Windows
 ├── server/
 │   ├── requirements.txt
-│   ├── .env.example         # copy to .env and add your Gemini key
+│   ├── .env.example             # copy to .env and add your Gemini key
 │   └── app/
-│       ├── main.py          # FastAPI app, CORS, routers
-│       ├── config.py        # env loading, limits
-│       ├── db.py            # SQLAlchemy engine/session
-│       ├── models.py        # User, Resume, JDMatch, Interview, Turn, Roadmap, DailyChallenge
-│       ├── security.py      # hashing, JWT, current-user dependency
-│       ├── llm.py           # Gemini REST client with retries + fallback models
-│       ├── prompts.py       # all AI prompt builders
-│       ├── normalize.py     # sanitises AI JSON into predictable shapes
-│       ├── services.py      # readiness, weak topics, speech metrics, serializers
-│       ├── seed_data.py     # 57-question static question bank
+│       ├── main.py              # FastAPI app, CORS, router registration
+│       ├── config.py            # env loading, limits, origins
+│       ├── db.py                # SQLAlchemy engine and session
+│       ├── models.py            # ORM models
+│       ├── security.py          # password hashing, JWT, current-user dependency
+│       ├── llm.py               # Gemini REST client with retries and fallbacks
+│       ├── prompts.py           # prompt builders for each AI task
+│       ├── normalize.py         # cleans AI JSON into predictable shapes
+│       ├── services.py          # readiness score, weak topics, speech metrics, serializers
+│       ├── seed_data.py         # 57-question question bank
 │       └── routers/
-│           ├── auth.py      # register / login / me
-│           ├── resume.py    # analyze / latest / jd-match
-│           ├── interview.py # create / list / detail / next / answer / finish / improve
-│           ├── insights.py  # dashboard / progress / roadmap / roadmap tasks
-│           └── questions.py # question bank
+│           ├── auth.py          # register, login, me
+│           ├── resume.py        # analyze, latest, jd-match
+│           ├── interview.py     # create, list, detail, next, answer, finish, improve
+│           ├── insights.py      # dashboard, progress, roadmap, roadmap tasks
+│           └── questions.py     # question bank
 └── client/
     ├── index.html
-    ├── vite.config.js       # proxies /api → http://127.0.0.1:8000
+    ├── vite.config.js           # dev server on 5173, proxies /api to 127.0.0.1:8000
     ├── package.json
     └── src/
         ├── main.jsx, App.jsx, index.css
-        ├── lib/             # api, auth context, speech hooks, meta, format helpers
-        ├── components/      # UI primitives, Layout, Logo
-        └── pages/           # Landing, Auth, Dashboard, Resume, InterviewSetup,
-                             # InterviewRoom, Report, Progress, Roadmap, QuestionBank
+        ├── lib/                 # api, auth context, speech hooks, format and meta helpers
+        ├── components/          # UI primitives, Layout, Logo, RingField
+        └── pages/               # Landing, Auth, Dashboard, Resume, InterviewSetup,
+                                 # InterviewRoom, Report, Progress, Roadmap, QuestionBank
 ```
 
----
+## Getting started
 
-## 🚀 Getting Started
+### Requirements
 
-### Prerequisites
-- **Python 3.11+** (tested on 3.14)
-- **Node.js 18+** (tested on 24)
-- A free **Gemini API key** from <https://aistudio.google.com/apikey>
-- Chrome or Edge recommended (for voice input/output)
+- Python 3.11 or newer
+- Node.js 18 or newer
+- A Gemini API key (the free tier is enough): <https://aistudio.google.com/apikey>
+- Chrome or Edge recommended for voice input and output
 
 ### 1. Configure the backend
 
@@ -107,17 +127,23 @@ cd server
 Copy-Item .env.example .env
 ```
 
-Open `server/.env` and paste your key:
+Open `server/.env` and set your key:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-3.1-flash-lite
-JWT_SECRET=...   # already generated; change if you like
+JWT_SECRET=pick-any-long-random-string
 ```
 
-> Without a key, auth, the question bank and navigation still work — AI features return a clean `503` message telling you to add the key.
+| Variable | Required | Notes |
+|---|---|---|
+| `GEMINI_API_KEY` | Yes, for AI features | Without it, login and the question bank still work; AI endpoints return a 503 message asking for the key. |
+| `GEMINI_MODEL` | No | Defaults to `gemini-3.1-flash-lite`. Several fallback models are tried automatically if the primary model is rate-limited or unavailable. |
+| `JWT_SECRET` | Recommended | Used to sign login tokens. Change it for any shared or deployed instance. |
+| `DATABASE_URL` | No | Defaults to `sqlite:///server/mockmate.db`. |
+| `CLIENT_ORIGINS` | No | Comma-separated allowed frontend origins. Defaults to `http://localhost:5173,http://127.0.0.1:5173`. |
 
-### 2. Install & run the backend
+### 2. Run the backend
 
 ```powershell
 cd server
@@ -127,15 +153,15 @@ pip install -r requirements.txt
 python -m uvicorn app.main:app --reload --port 8000
 ```
 
-- API root: <http://127.0.0.1:8000/api/health>
-- Interactive docs (Swagger): <http://127.0.0.1:8000/docs>
-- SQLite database `server/mockmate.db` is created automatically on first run.
+- Health check: <http://127.0.0.1:8000/api/health>
+- Swagger docs: <http://127.0.0.1:8000/docs>
+- The SQLite database file is created automatically on first start.
 
-Or simply double-click **`start-backend.bat`** in the project root (creates the venv and installs deps on first run).
+You can also double-click `start-backend.bat` in the project root. It creates the virtual environment and installs dependencies the first time. If the key was added to `.env` while the server was already running, restart it because `--reload` does not watch `.env`.
 
-### 3. Install & run the frontend
+### 3. Run the frontend
 
-In a **second terminal**:
+In a second terminal:
 
 ```powershell
 cd client
@@ -143,74 +169,80 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:5173>. Or double-click **`start-frontend.bat`** in the project root.
+Open <http://localhost:5173>. Or double-click `start-frontend.bat`. Vite proxies `/api` requests to `http://127.0.0.1:8000`, so both servers need to be running.
 
-### 4. Try it out
-1. Sign up → you land on the **Dashboard**.
-2. Go to **Resume Analyzer** (or the **JD Matcher** tab) and upload a text-based PDF/DOCX resume (≤ 5 MB).
-3. Go to **Mock Interview**, pick a mode, difficulty and voice mode → take a 5-question interview.
-4. Open the **Report**: scores, strengths, weak topics, skill verification, and **Improve my answer** on any question.
-5. Take a second interview with the same topic to unlock **Progress → last vs previous** comparison.
-6. Visit **Roadmap**, tick tasks off, and check **Daily Challenge** on the dashboard.
+### 4. Try the flow
 
----
+1. Sign up and land on the Dashboard.
+2. Open Resume Analyzer and upload a text-based PDF or DOCX resume. Then try the JD Matcher tab.
+3. Open Mock Interview, choose a mode, difficulty and source, and take a 5-question interview. Voice mode can be turned on or off.
+4. Open the report to see per-answer scores, strengths, weak topics, skill verification and "Improve my answer".
+5. Take a second interview on the same topic to unlock the last-vs-previous comparison on Progress.
+6. Check the Roadmap, tick off tasks, and try the Daily Challenge from the Dashboard.
 
-## 🔌 API Overview
+## API overview
 
-All endpoints are prefixed with `/api`. Everything except `/auth/register`, `/auth/login` and `/health` requires `Authorization: Bearer <token>`.
+All routes are prefixed with `/api`. Except for register, login and health, every request needs `Authorization: Bearer <token>`.
 
-| Method & path | Purpose |
+| Method and path | What it does |
 |---|---|
-| `POST /auth/register` · `POST /auth/login` | Create account / sign in → `{token, user}` |
-| `GET /auth/me` | Current user + `has_resume` |
-| `POST /resume/analyze` | Multipart PDF/DOCX → resume analysis JSON |
-| `GET /resume/latest` | Latest analyzed resume (`{analysis: null}` if none) |
-| `POST /resume/jd-match` | `{job_description, role}` → keyword match analysis |
-| `POST /interviews` | `{mode, difficulty, source, topic, use_voice}` → interview summary |
-| `GET /interviews` | List your interviews |
-| `GET /interviews/{id}` | Detail with turns + final report |
-| `GET /interviews/{id}/next` | Next question (or `{done: true}`) |
-| `POST /interviews/{id}/answer` | `{answer, duration_sec, is_voice}` → evaluation + `has_next` |
-| `POST /interviews/{id}/finish` | Generate final report + readiness snapshot |
-| `POST /interviews/{id}/turns/{tid}/improve` | Improved model answer for one turn |
-| `GET /dashboard` | Readiness, stats, resume snapshot, daily challenge, recent interviews |
-| `GET /progress` | Trend history, last-vs-previous comparison, recurring weak topics |
-| `GET /roadmap?refresh=true` | Fetch or regenerate personalised roadmap |
-| `PATCH /roadmap/tasks` | `{task_id, done}` tick off a daily task |
-| `GET /questions` | Full question bank with categories/companies/difficulties |
+| `POST /auth/register` | Create an account, returns `{token, user}` |
+| `POST /auth/login` | Sign in, returns `{token, user}` |
+| `GET /auth/me` | Current user details and whether a resume exists |
+| `POST /resume/analyze` | Multipart PDF/DOCX upload, returns resume analysis |
+| `GET /resume/latest` | Latest analyzed resume (`analysis: null` if none) |
+| `POST /resume/jd-match` | `{job_description, role}`, returns keyword match analysis |
+| `GET /interviews` | List the user's interviews (optional `status` filter) |
+| `POST /interviews` | `{mode, difficulty, source, topic, use_voice}`, creates an interview |
+| `GET /interviews/{id}` | Interview details with turns and report |
+| `GET /interviews/{id}/next` | Next question, or `{done: true}` when finished |
+| `POST /interviews/{id}/answer` | `{answer, duration_sec, is_voice}`, returns evaluation and `has_next` |
+| `POST /interviews/{id}/finish` | Generates the final report and readiness snapshot |
+| `POST /interviews/{id}/turns/{tid}/improve` | Improved model answer for one answered question (cached after first call) |
+| `GET /dashboard` | Readiness, stats, resume snapshot, daily challenge and recent interviews |
+| `GET /progress` | Score history, last-vs-previous comparison, recurring weak topics |
+| `GET /roadmap` | Personalised roadmap (`?refresh=true` to regenerate) |
+| `PATCH /roadmap/tasks` | `{task_id, done}` to tick or untick a daily task |
+| `GET /questions` | Question bank with category, difficulty and company filters |
 
----
+## How scoring works
 
-## 🧠 How Scoring Works
+- **Per-answer evaluation:** Relevance 30%, Technical accuracy 40%, Clarity 20%, Confidence 10%. The overall score is always recalculated on the server from the four sub-scores so it stays consistent.
+- **Confidence:** 55% model judgement and 45% simple speaking metrics (answer length, words per minute when voice is used, filler words like "um/uh", and hedging phrases like "I think maybe"). Empty or very short answers are scored low.
+- **Interview score:** average overall score across the answered questions.
+- **Interview Readiness Score:** 60% average of the last 5 interview scores + 40% resume quality score (using whichever parts exist; it stays `null` until at least one exists).
+  - 85 and above: Interview Ready
+  - 70 to 84: Strong
+  - 50 to 69: Getting There
+  - Below 50: Needs Practice
+- **Weak topics:** topics where the average score is below 60, collected across interviews.
+- **Follow-ups:** the next-question prompt gets the previous question, answer and evaluation, so a weak answer leads to a probing follow-up on the same topic and a strong answer moves to a new topic. Target length is 5 questions for HR, Technical, Managerial, Project and Challenge, and 6 for Stress.
 
-- **Per-answer evaluation**: Relevance (30%), Technical accuracy (40%), Clarity (20%), Confidence (10%). Overall is always recomputed server-side so scores stay consistent.
-- **Confidence** = 55% LLM judgement + 45% heuristic speech analysis (answer length, words per minute when voice is used, filler words like "um/uh", hedging phrases like "I think maybe"). Short or empty answers are scored low.
-- **Interview score** = average overall across answered questions.
-- **Readiness score** = 60% average of your last 5 interview scores + 40% resume quality score (or whichever exists; `null` until one exists).
-  - ≥ 85 **Interview Ready** · ≥ 70 **Strong** · ≥ 50 **Getting There** · below 50 **Needs Practice**
-- **Weak topics**: topics where your average score is below 60, aggregated across interviews.
+## Notes and limitations
 
----
+- AI features need an internet connection and a valid Gemini key.
+- Resume parsing works on text-based PDF and DOCX files only, up to 5 MB. Scanned/image PDFs need OCR, which is not included.
+- Voice input depends on browser support and microphone permission. It works best in Chrome or Edge on `localhost` or HTTPS; typing always works.
+- The app uses a single SQLite file and has no password reset or email verification. It is meant for local use or a small deployment.
+- The scores are practice feedback from an AI model, not a prediction of real interview results.
 
-## 🛠 Troubleshooting
+## Troubleshooting
 
-| Issue | Fix |
+| Problem | Fix |
 |---|---|
-| AI features return `503: AI is not configured yet` | Add `GEMINI_API_KEY` to `server/.env` and restart the backend |
-| `429` / rate-limit errors from Gemini | Wait a few seconds and retry; the backend automatically retries and falls back to lighter Gemini models |
-| Resume upload says no text could be extracted | The PDF is scanned/image-only — export a text-based PDF from Word/Google Docs (or upload DOCX) |
-| Mic button disabled or does nothing | Web Speech API works best in Chrome/Edge over `localhost` or HTTPS; typing always works as a fallback |
-| Frontend shows network errors | Make sure the backend is running on port 8000 (the Vite dev server proxies `/api` there) |
-| Want a clean slate | Stop the backend, delete `server/mockmate.db`, restart |
+| AI features say the AI is not configured | Add `GEMINI_API_KEY` to `server/.env` and restart the backend. |
+| 429 or rate-limit errors from Gemini | Wait a few seconds and retry. The backend retries and falls back to other Gemini models automatically. |
+| Resume upload says no text could be extracted | The PDF is probably scanned. Export a text-based PDF from Word/Google Docs, or upload a DOCX. |
+| Mic button is disabled or does nothing | Use Chrome or Edge on `localhost` or HTTPS and allow microphone access. Typing works everywhere. |
+| Frontend shows network errors | Make sure the backend is running on port 8000. |
+| Want a clean database | Stop the backend, delete `server/mockmate.db`, and start it again. |
 
----
+## Possible next steps
 
-## 🗺 Ideas for Later / Deployment
+- Deploy the backend on Render or Railway and the frontend on Vercel or Netlify, with environment variables for the API URL and origins.
+- Add OCR for scanned resumes, password reset, and PDF export of the interview report.
+- Expand the question bank and add timed full-length interview sets.
 
-- Deploy the backend on Render/Railway (set `GEMINI_API_KEY`, `JWT_SECRET`, optional `CLIENT_ORIGINS`, `DATABASE_URL`) and the frontend on Vercel/Netlify (`VITE_API_URL` pointing at the deployed API).
-- Add password reset, OAuth sign-in, scheduled reminders for the daily challenge, and resume PDF export.
-- Extend the question bank with community-contributed questions and company-specific sets.
+## Author
 
----
-
-Built as a **college PBL project** · MockMate — AI Interview Coach
+Vachaspati Tiwari

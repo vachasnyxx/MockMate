@@ -18,7 +18,3 @@ client/dist/
 .DS_Store
 Thumbs.db
 *.log
-
-# Local agent skills (installed tooling, not app code)
-.agents/
-skills-lock.json
