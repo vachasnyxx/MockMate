@@ -44,7 +44,7 @@ Built as a college PBL project with **React + Vite + Tailwind CSS** (frontend) a
 - FastAPI + Uvicorn
 - SQLAlchemy + SQLite (`server/mockmate.db`, created automatically)
 - JWT auth (PyJWT) + PBKDF2 password hashing (stdlib hashlib)
-- Google Gemini REST API (`httpx`) — default model `gemini-2.5-flash` with automatic fallbacks
+- Google Gemini REST API (`httpx`) — default model `gemini-3.1-flash-lite` with automatic fallbacks
 - PyMuPDF (PDF) + python-docx (DOCX) resume parsing
 - Heuristic confidence signals (words, WPM, filler words, hedging) blended with LLM judgement — no heavy ML dependencies
 
@@ -111,7 +111,7 @@ Open `server/.env` and paste your key:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.1-flash-lite
 JWT_SECRET=...   # already generated; change if you like
 ```
 

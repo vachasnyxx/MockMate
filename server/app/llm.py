@@ -6,7 +6,8 @@ import time
 import httpx
 
 API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
-FALLBACK_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]
+FALLBACK_MODELS = ["gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-3-flash-preview", "gemini-3.5-flash"]
+DEFAULT_MODEL = "gemini-3.1-flash-lite"
 
 
 class LLMError(Exception):
@@ -14,7 +15,7 @@ class LLMError(Exception):
 
 
 def _models():
-    primary = (os.getenv("GEMINI_MODEL") or "gemini-2.5-flash").strip()
+    primary = (os.getenv("GEMINI_MODEL") or DEFAULT_MODEL).strip()
     out = []
     for m in [primary] + FALLBACK_MODELS:
         if m and m not in out:
