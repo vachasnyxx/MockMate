@@ -2,8 +2,8 @@
 
 MockMate is a web application that helps students prepare for campus placements by practising realistic mock interviews. A student uploads their resume, attends an AI-generated interview in text or voice mode, gets every answer evaluated, and receives a detailed report with a personalised improvement roadmap.
 
-**Project Based Learning (PBL) — Machine Learning I (TMD 302)**  
-MCA (AI & DS), Department of Computer Applications, Graphic Era Hill University, Haldwani Campus
+**Project Based Learning (PBL) — Machine Learning I (TBD501)**  
+BCA (AI & DS), Department of Computer Applications, Graphic Era Hill University, Haldwani Campus
 
 ## Screenshots
 
@@ -82,11 +82,15 @@ npm run dev
 
 Open <http://localhost:5173>. On Windows, `start-backend.bat` and `start-frontend.bat` can also be used to start both servers.
 
+## Deployment
+
+The project is prepared for a free split deployment: **Vercel** (or Netlify) for the React client, **Render** for the FastAPI backend and **Neon Postgres** for persistence. Configuration files `render.yaml`, `client/vercel.json`, `client/netlify.toml` and `server/.env.example` are included, along with per-IP rate limiting and production defaults in the backend. See **[DEPLOYMENT.md](DEPLOYMENT.md)** for the complete step-by-step guide, environment variable reference and troubleshooting table.
+
 ## Future Scope
 
 - Support for scanned resumes using OCR and password reset for accounts
 - PDF export of interview reports
-- Online deployment with a larger question bank and more company-specific interview sets
+- Larger question bank and more company-specific interview sets, plus a faculty analytics view
 
 ## License
 
